@@ -29,6 +29,10 @@ public class WordList {
     @Setter
     private int bestStraight = 0, currentStraight = 0;
 
+    @Setter
+    @Getter
+    private int unknownWordsInDico = 0;
+
     public void addWord(Word word) {
         if (checkForDuplicate(word)) {
             list.put(getWordsListSize() + 1, word);

@@ -20,6 +20,8 @@ public class ClassicWordFilter implements WordFilter {
             }
         }
 
+        wordList.setUnknownWordsInDico(wordList.getUnknownWordsListSize());
+
         if (wordList.getUnknownWordsListSize() > 0 && wordList.getUnknownWordsListSize() <= 25) {
             new HundredFirstRareWordsFilter().filter(wordList, 25 - wordList.getUnknownWordsListSize());
         }
