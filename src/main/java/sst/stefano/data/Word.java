@@ -2,11 +2,13 @@ package sst.stefano.data;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.jspecify.annotations.NonNull;
 import sst.stefano.main.StefanoConstants;
 
+import java.util.Comparator;
 import java.util.StringTokenizer;
 
-public class Word {
+public class Word implements Comparable<Word> {
     @Getter
     private String francais;
     @Getter
@@ -126,4 +128,18 @@ public class Word {
             failed = 0;
         }
     }
+
+    @Override
+    public int compareTo(@NonNull Word o) {
+        return COMPARATOR.compare(this, o);
+    }
+
+    private static final Comparator<Word> COMPARATOR = Comparator
+            .comparingInt(Word::getStraight)
+            .thenComparingDouble(Word::getStat)
+            .thenComparingInt(Word::getSuccess)
+            .thenComparing(Comparator.comparingInt(Word::getFailed).reversed())
+            .thenComparingInt(Word::getUsed)
+            .thenComparing(Word::getFrancais)
+            .thenComparing(Word::getItalien);
 }
