@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<GridPane alignment="CENTER" hgap="10.0" vgap="10.0"
+          xmlns="http://javafx.com/javafx/17.0.14"
+          xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets top="25.0" right="25.0" bottom="25.0" left="25.0"/>
+    </padding>
+    <columnConstraints>
+        <ColumnConstraints percentWidth="35.0"/>
+        <ColumnConstraints percentWidth="50.0"/>
+        <ColumnConstraints percentWidth="5.0"/>
+        <ColumnConstraints percentWidth="10.0"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+        <RowConstraints prefHeight="30.0"/>
+    </rowConstraints>
+    <children>
+        <Label text="Français" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label text="Italien" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label fx:id="fromTextLabel" id="from-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="toTextField" id="input-textfield" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Stat" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="wordStatLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Separator GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2"/>
+
+        <Button fx:id="checkButton" text="Vérifier" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <Label fx:id="resultLabel" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        <Label text="En français" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Label fx:id="fromSolutionLabel" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        <Label text="Votre réponse" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <Label fx:id="yourAnswerLabel" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+        <Label text="En italien" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <Label fx:id="toSolutionLabel" id="result-textfield" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+        <Label text="Stat" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+        <Label fx:id="prevWordStatLabel" GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+
+        <Separator GridPane.columnIndex="0" GridPane.rowIndex="9" GridPane.columnSpan="2"/>
+
+        <Label text="Nombre d'exercices   " GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+        <Label fx:id="exercicesLabel" id="stat-label" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+        <Label text="Succès               " GridPane.columnIndex="0" GridPane.rowIndex="11"/>
+        <Label fx:id="successLabel" id="stat-label" GridPane.columnIndex="1" GridPane.rowIndex="11"/>
+        <Label text="Erreurs              " GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+        <Label fx:id="failedLabel" id="stat-label" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
+        <Label text="Moyenne              " GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+        <Label fx:id="averageLabel" id="stat-label" GridPane.columnIndex="1" GridPane.rowIndex="13"/>
+        <Label text="Suite" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
+        <Label fx:id="currentStraightLabel" id="stat-label" GridPane.columnIndex="1" GridPane.rowIndex="14"/>
+        <Label text="Meilleure Suite" GridPane.columnIndex="0" GridPane.rowIndex="15"/>
+        <Label fx:id="bestStraightLabel" id="stat-label" GridPane.columnIndex="1" GridPane.rowIndex="15"/>
+
+        <Separator orientation="VERTICAL" GridPane.columnIndex="2" GridPane.rowIndex="0" GridPane.rowSpan="16"/>
+        <Label fx:id="wordsInDicoLabel" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <ProgressIndicator fx:id="progressBar" GridPane.columnIndex="3" GridPane.rowIndex="1" GridPane.rowSpan="14"/>
+        <Label fx:id="unknownWordsInDico" GridPane.columnIndex="3" GridPane.rowIndex="15"/>
+
+        <TableView fx:id="recentWordsTable" editable="false" GridPane.columnIndex="0" GridPane.rowIndex="16"
+                   GridPane.columnSpan="4">
+            <columns>
+                <TableColumn text="Français" minWidth="130.0">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="francais"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Italien" minWidth="130.0">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="italien"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Joués" minWidth="15.0">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="used"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Ratés" minWidth="15.0">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="failed"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Succès" minWidth="15.0">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="success"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Suite" minWidth="15.0">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="straight"/>
+                    </cellValueFactory>
+                </TableColumn>
+                <TableColumn fx:id="statColumn" text="Stat" minWidth="130.0">
+                    <cellValueFactory>
+                        <PropertyValueFactory property="stat"/>
+                    </cellValueFactory>
+                </TableColumn>
+            </columns>
+        </TableView>
+    </children>
+</GridPane>

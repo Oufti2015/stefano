@@ -85,7 +85,7 @@ public class Stefano extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        int windowWidth = 800;
+        int windowWidth = 1024;
         int windowHeight = 1024;
 
         configureLogger();
@@ -228,7 +228,6 @@ public class Stefano extends Application {
         progressBar.setProgress(getProgress());
         String unknownCount = String.format("%d / %d", wordList.getUnknownWordsInDico(), wordList.getUnknownWordsListSize());
         unknownWordsInDico.setText(unknownCount);
-        ;
     }
 
     protected void check() {
